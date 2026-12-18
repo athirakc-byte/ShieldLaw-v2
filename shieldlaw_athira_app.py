@@ -9,6 +9,28 @@ import re
 
 st.set_page_config(page_title="ShieldLaw v2", page_icon="🛡️", layout="wide")
 
+st.markdown("""
+<style>
+:root { --navy: #14243a; --gold: #c6a15b; --ink: #243247; --muted: #6b7788; }
+.stApp { background: linear-gradient(180deg, #f7f9fc 0%, #ffffff 42%); color: var(--ink); }
+[data-testid="stSidebar"] { background: #14243a; }
+[data-testid="stSidebar"] * { color: #f4f6fa !important; }
+[data-testid="stSidebar"] [data-testid="stRadio"] label { padding: 7px 8px; border-radius: 9px; }
+.block-container { padding-top: 2.3rem; padding-bottom: 2.5rem; max-width: 1150px; }
+h1, h2, h3 { color: #14243a !important; }
+.hero-card { background: linear-gradient(135deg, #14243a 0%, #243c59 100%); border: 1px solid #c6a15b; border-radius: 20px; padding: 30px 32px; margin: 12px 0 22px; color: #fff; box-shadow: 0 10px 28px rgba(20,36,58,.12); }
+.hero-card h2 { color: #fff !important; margin: 0 0 8px 0; font-size: 2rem; }
+.hero-card p { color: #e5ebf3; font-size: 1.05rem; margin: 0; }
+.feature-card { background: #fff; border: 1px solid #e4e9f0; border-top: 4px solid #c6a15b; border-radius: 15px; padding: 20px 18px; min-height: 145px; box-shadow: 0 5px 18px rgba(20,36,58,.05); }
+.feature-card h4 { color: #14243a; margin: 0 0 9px 0; }
+.feature-card p { color: #6b7788; font-size: .95rem; margin: 0; }
+.section-note { color: #6b7788; margin-top: -8px; }
+.stButton > button, .stDownloadButton > button, [data-testid="stFormSubmitButton"] button { border-radius: 10px; border: 1px solid #c6a15b; background: #14243a; color: white; font-weight: 600; }
+.stButton > button:hover, .stDownloadButton > button:hover, [data-testid="stFormSubmitButton"] button:hover { background: #243c59; color: white; border-color: #c6a15b; }
+[data-testid="stMetric"] { background: #fff; border: 1px solid #e4e9f0; border-radius: 12px; padding: 12px 16px; }
+</style>
+""", unsafe_allow_html=True)
+
 st.title("🛡️ ShieldLaw v2")
 st.caption("Consumer rights support • Document templates • Secure document handling")
 st.info("Student prototype for demonstration. Generated templates are examples and are not legal advice.")
@@ -16,32 +38,26 @@ st.info("Student prototype for demonstration. Generated templates are examples a
 page = st.sidebar.radio("Navigate", ["Home", "Generate a Rental Agreement", "Privacy Guard Demo"])
 
 if page == "Home":
-    st.header("Welcome to ShieldLaw")
-    st.write("ShieldLaw aims to help users review document concerns and create structured draft documents.")
-    st.subheader("ShieldLaw v2 - Prototype Modules")
-    c1, c2, c3 = st.columns(3)
-    c1.metric("Document templates", "Ready to demo")
-    c2.metric("Word export", "Enabled")
-    c3.metric("PDF export", "Enabled")
-    st.markdown("### Start here")
-    st.write("Use the sidebar to open the rental agreement form or the privacy guard demonstration.")
-    st.markdown("---")
-    st.subheader("About ShieldLaw")
-    st.write("""
-    ShieldLaw v2 is a web-based platform designed to support
-    consumer rights protection. It helps users review documents,
-    identify possible concerns, protect image privacy, and generate
-    structured legal draft documents.
-    """)
-
-    st.subheader("Core Features")
     st.markdown("""
-    - **Privacy Guard:** Removes hidden image metadata.
-    - **Document Assembly:** Generates Word and PDF documents.
-    - **Guided Contract Forms:** Helps users prepare structured agreements.
-    - **OCR & Wage Audit:** Supports document text extraction and wage calculations.
-    - **Regulatory Semantic Search:** Helps users explore relevant legal provisions.
-    """)	
+    <div class="hero-card">
+      <h2>Welcome to ShieldLaw</h2>
+      <p>A simple student prototype for consumer-rights support, structured document drafts, and privacy-aware document handling.</p>
+    </div>
+    """, unsafe_allow_html=True)
+
+    st.subheader("Explore the prototype")
+    st.markdown('<p class="section-note">Choose a module from the sidebar to try a demonstration.</p>', unsafe_allow_html=True)
+    c1, c2, c3 = st.columns(3)
+    with c1:
+        st.markdown("""<div class="feature-card"><h4>📄 Document Templates</h4><p>Fill in guided details to create a sample rental agreement draft.</p></div>""", unsafe_allow_html=True)
+    with c2:
+        st.markdown("""<div class="feature-card"><h4>📝 Word & PDF Export</h4><p>Download the generated draft in convenient document formats.</p></div>""", unsafe_allow_html=True)
+    with c3:
+        st.markdown("""<div class="feature-card"><h4>🛡️ Privacy Guard</h4><p>Try the image re-encoding demonstration for metadata handling.</p></div>""", unsafe_allow_html=True)
+
+    st.markdown("### Get started")
+    st.write("Use **Generate a Rental Agreement** to create a sample draft, or open **Privacy Guard Demo** to upload a sample image and download its cleaned version.")
+    st.warning("Student prototype for demonstration only. Generated templates are examples and are not legal advice.")
 
 elif page == "Generate a Rental Agreement":
     st.header("Guided Document Generator")
@@ -133,4 +149,4 @@ elif page == "Privacy Guard Demo":
             st.error(f"Could not process this image: {e}")
 
 st.divider()
-st.caption("ShieldLaw v2 | Athira's student prototype | Sample-only content")
+st.caption("ShieldLaw v2 | Student prototype | Sample-only content")
