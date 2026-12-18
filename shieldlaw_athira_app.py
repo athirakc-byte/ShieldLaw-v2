@@ -10,7 +10,7 @@ import re
 st.set_page_config(page_title="ShieldLaw v2", page_icon="🛡️", layout="wide")
 
 st.markdown("""
-<style>
+<style>                                                                
 :root { --navy: #14243a; --gold: #c6a15b; --ink: #243247; --muted: #6b7788; }
 .stApp { background: linear-gradient(180deg, #f7f9fc 0%, #ffffff 42%); color: var(--ink); }
 [data-testid="stSidebar"] { background: #14243a; }
